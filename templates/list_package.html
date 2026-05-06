@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>List Package - EventNest</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="profile-body">
+<button class="back-btn" onclick="goBack('/packages/')">
+  <i class="fa-solid fa-arrow-left"></i> Back
+</button>
+<div class="profile-card service-form-card">
+  <h2>List Combo Package</h2>
+
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <select name="package_type" required>
+      <option value="">Select Package Type</option>
+      <option value="Birthday Package">Birthday Package</option>
+      <option value="Marriage Package">Marriage Package</option>
+      <option value="Office Party Package">Office Party Package</option>
+      <option value="Bachelor Party Package">Bachelor Party Package</option>
+      <option value="Custom Combo Package">Custom Combo Package</option>
+    </select>
+
+    <input type="text" name="package_name" placeholder="Package Name" required>
+
+    <label class="checkbox-title">Select Services Included</label>
+
+    <div class="checkbox-box">
+      <label><input type="checkbox" name="included_services" value="Decoration"> Decoration</label>
+      <label><input type="checkbox" name="included_services" value="Catering"> Catering</label>
+      <label><input type="checkbox" name="included_services" value="DJ & Music"> DJ & Music</label>
+      <label><input type="checkbox" name="included_services" value="Photography"> Photography</label>
+      <label><input type="checkbox" name="included_services" value="Lighting Setup"> Lighting Setup</label>
+      <label><input type="checkbox" name="included_services" value="Event Planning"> Event Planning</label>
+    </div>
+
+    <textarea name="description" placeholder="Package Description" required></textarea>
+
+    <input type="number" name="total_price" placeholder="Total Package Price" required>
+
+    <input type="file" name="image" accept="image/*">
+
+    <button type="submit">List Package</button>
+  </form>
+</div>
+
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

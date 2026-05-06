@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>{{ type_name }} Packages</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+<button class="back-btn" onclick="goBack('/packages/')">
+  <i class="fa-solid fa-arrow-left"></i> Back
+</button>
+<section class="package-section">
+  <h1>{{ type_name }}</h1>
+
+  <div class="services-grid">
+
+    {% for package in packages %}
+      <div class="package-box">
+
+        {% if package.image %}
+          <img src="{{ package.image.url }}" class="package-img">
+        {% endif %}
+
+        <h3>{{ package.package_name }}</h3>
+        <p><b>Provider:</b> {{ package.provider.first_name }}</p>
+        <p><b>Includes:</b> {{ package.included_services }}</p>
+        <p>{{ package.description }}</p>
+        <h4>₹{{ package.total_price }}</h4>
+        <a href="{% url 'add_package_wishlist' package.id %}" class="wishlist-btn">
+          <i class="fa-solid fa-heart"></i> Save Package
+        </a>
+
+        <button>Book Package</button>
+      </div>
+    {% empty %}
+  <div class="package-box">
+    <i class="fa-solid fa-circle-info"></i>
+    <h3>No {{ type_name }} Available</h3>
+    <p>Providers have not listed packages yet.</p>
+  </div>
+{% endfor %}
+
+  </div>
+
+  <br>
+  <a href="{% url 'packages' %}" class="small-btn">Back</a>
+</section>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Home - EventNest</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><i class="fa-solid fa-feather-pointed"></i> EventNest</div>
+
+    <ul>
+      <li><a href="{% url 'user_home' %}" class="active">Home</a><li>
+      <li><a href="{% url 'services' %}">Services</a></li>
+      <li><a href="{% url 'packages' %}">Packages</a></li>
+      <li><a href="{% url 'user_dashboard' %}">Dashboard</a></li>
+      <li><a href="{% url 'contact' %}">Contact</a></li>
+
+      <li class="profile-dropdown">
+
+        <button class="profile-icon-btn {% if notify_count > 0 %}notify-active{% endif %}" onclick="toggleProfileMenu()">
+          <i class="fa-solid fa-user"></i>
+
+          {% if notify_count > 0 %}
+            <span class="notify-dot"></span>
+          {% endif %}
+        </button>
+
+        <div class="profile-menu-box" id="profileMenu">
+
+          <div class="profile-menu-header">
+            <div class="profile-avatar">
+              {{ request.user.username|slice:":1"|upper }}
+            </div>
+            <div>
+              <h4>{{ request.user.username }}</h4>
+              <p>User</p>
+            </div>
+          </div>
+
+          <a href="{% url 'user_dashboard' %}">
+            <i class="fa-solid fa-chart-line"></i> Dashboard
+          </a>
+
+
+          <a href="{% url 'my_profile' %}">
+            <i class="fa-solid fa-user"></i> My Profile
+          </a>
+
+          <a href="{% url 'wishlist' %}">
+            <i class="fa-solid fa-heart"></i> Wishlist
+          </a>
+
+          
+
+          <div class="notification-box">
+            <a href="{% url 'notifications' %}" class="notif-btn">
+              🔔 Notifications
+              {% if unread_count > 0 %}
+              <span class="notif-count">{{ unread_count }}</span>
+              {% endif %}
+             </a>
+             <div class="notif-dropdown">
+              {% if unread_notifications %}
+              {% for n in unread_notifications %}
+              <div class="notif-item">
+                {{ n.message }}
+              </div>
+              {% endfor %}
+              {% else %}
+              <p>No new notifications</p>
+              {% endif %}
+            </div>
+          </div>
+
+          <a href="{% url 'settings' %}">
+            <i class="fa-solid fa-gear"></i> Settings
+          </a>
+
+          <a href="{% url 'logout' %}" class="logout-menu">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </a>
+
+        </div>
+      </li>
+
+      {% if request.user.is_staff %}
+      <li>
+        <a href="{% url 'custom_admin_dashboard' %}">
+          <i class="fa-solid fa-user-shield"></i> Admin
+        </a>
+      </li>
+      {% endif %}
+
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Welcome {{ request.user.first_name|default:request.user.username }}</h1>
+  <p>Book services, explore packages, and plan your event with EventNest.</p>
+
+  <div>
+    <a href="{% url 'services' %}" class="btn">Book Your Event</a>
+    <a href="{% url 'packages' %}" class="btn">View Packages</a>
+  </div>
+</section>
+
+
+
+<script>
+function toggleProfileMenu() {
+  document.getElementById("profileMenu").classList.toggle("show-profile-menu");
+}
+
+window.onclick = function(event) {
+  if (!event.target.closest(".profile-dropdown")) {
+    const menu = document.getElementById("profileMenu");
+    if (menu) menu.classList.remove("show-profile-menu");
+  }
+}
+</script>
+
+</body>
+</html>

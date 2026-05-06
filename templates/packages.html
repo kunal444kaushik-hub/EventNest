@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Packages - EventNest</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+<a href="{% if request.user.is_staff or request.user.is_superuser %}{% url 'admin_home' %}{% elif request.user.is_authenticated %}{% url 'user_home' %}{% else %}{% url 'home' %}{% endif %}" class="back-btn">
+  ← Back
+</a>
+<header>
+  <nav>
+    <div class="logo">
+      <i class="fa-solid fa-feather-pointed"></i> EventNest
+    </div>
+
+    <ul>
+      <li><a href="{% if request.user.is_staff or request.user.is_superuser %}{% url 'admin_home' %}{% elif request.user.is_authenticated %}{% url 'user_home' %}{% else %}{% url 'home' %}{% endif %}">
+  Home
+</a></li>
+      <li><a href="{% url 'services' %}">Services</a></li>
+      <li><a href="{% url 'packages' %}">Packages</a></li>
+      <li><a href="{% url 'about' %}">About</a></li>
+      <li><a href="{% url 'contact' %}">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="package-section">
+
+  <h1>Select Event Type</h1>
+
+  <div style="text-align:center; margin:30px 0;">
+    <a href="{% url 'make_custom_package' %}" class="btn">
+      Make Custom Package
+    </a>
+  </div>
+
+  <div class="services-grid">
+
+    {% for type in event_types %}
+      <div class="service-card">
+
+        {% if type == "Birthday Package" %}
+          <i class="fa-solid fa-cake-candles"></i>
+        {% elif type == "Marriage Package" %}
+          <i class="fa-solid fa-ring"></i>
+        {% elif type == "Office Party Package" %}
+          <i class="fa-solid fa-briefcase"></i>
+        {% elif type == "Bachelor Party Package" %}
+          <i class="fa-solid fa-champagne-glasses"></i>
+        {% else %}
+          <i class="fa-solid fa-layer-group"></i>
+        {% endif %}
+
+        <h3>{{ type }}</h3>
+
+        <a href="{% url 'package_by_type' type %}" class="small-btn">
+          View Packages
+        </a>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</section>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

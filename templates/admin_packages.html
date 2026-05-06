@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Packages - EventNest</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="admin-body">
+
+<section class="admin-page">
+  <a href="{% url 'custom_admin_dashboard' %}" class="small-btn">Back</a>
+  <h1>All Packages</h1>
+
+  <table class="admin-table">
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Provider</th>
+      <th>Includes</th>
+      <th>Price</th>
+      <th>Action</th>
+    </tr>
+
+    {% for package in packages %}
+    <tr>
+      <td>{{ package.package_name }}</td>
+      <td>{{ package.package_type }}</td>
+      <td>{{ package.provider.username }}</td>
+      <td>{{ package.included_services }}</td>
+      <td>₹{{ package.total_price }}</td>
+      <td><a href="{% url 'delete_package_admin' package.id %}" class="mini-reject">Delete</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+
+</body>
+</html>

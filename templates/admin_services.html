@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Services - EventNest</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="admin-body">
+
+<section class="admin-page">
+  <a href="{% url 'custom_admin_dashboard' %}" class="small-btn">Back</a>
+  <h1>All Services</h1>
+
+  <table class="admin-table">
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Provider</th>
+      <th>Location</th>
+      <th>Price</th>
+      <th>Action</th>
+    </tr>
+
+    {% for service in services %}
+    <tr>
+      <td>{{ service.service_name }}</td>
+      <td>{{ service.service_type }}</td>
+      <td>{{ service.provider.username }}</td>
+      <td>{{ service.location }}</td>
+      <td>₹{{ service.price }}</td>
+      <td><a href="{% url 'delete_service_admin' service.id %}" class="mini-reject">Delete</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+
+</body>
+</html>

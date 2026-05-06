@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>List Service - EventNest</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="profile-body">
+<button class="back-btn" onclick="goBack()">
+  <i class="fa-solid fa-arrow-left"></i> Back
+</button>
+
+
+<div class="profile-card service-form-card">
+  <h2>List Your Service</h2>
+
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <select name="service_type" required>
+      <option value="">Select Service Type</option>
+      <option value="DJ & Music">DJ & Music</option>
+      <option value="Catering">Catering</option>
+      <option value="Decoration">Decoration</option>
+      <option value="Photography">Photography</option>
+      <option value="Lighting Setup">Lighting Setup</option>
+      <option value="Event Planning">Event Planning</option>
+    </select>
+
+    <input type="text" name="service_name" placeholder="Service Name" required>
+
+    <textarea name="description" placeholder="Service Description" required></textarea>
+
+    <input type="number" name="price" placeholder="Starting Price" required>
+
+    <input type="text" name="location" placeholder="Location" required>
+
+    <input type="file" name="image" accept="image/*">
+
+    <button type="submit">List Service</button>
+  </form>
+</div>
+
+</body>
+</html>

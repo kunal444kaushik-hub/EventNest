@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Providers - EventNest</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="admin-body">
+
+<section class="admin-page">
+  <a href="{% url 'custom_admin_dashboard' %}" class="small-btn">Back</a>
+  <h1>Manage Providers</h1>
+
+  <table class="admin-table">
+    <tr>
+      <th>Business</th>
+      <th>Owner</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Service Type</th>
+      <th>Location</th>
+      <th>Approval</th>
+      <th>Block</th>
+    </tr>
+
+    {% for profile in providers %}
+    <tr>
+      <td>{{ profile.business_name }}</td>
+      <td>{{ profile.owner_name }}</td>
+      <td>{{ profile.user.email }}</td>
+      <td>{{ profile.phone }}</td>
+      <td>{{ profile.service_type }}</td>
+      <td>{{ profile.location }}</td>
+      <td>
+        {% if profile.is_approved %}
+          Approved
+        {% else %}
+          <a href="{% url 'approve_provider' profile.id %}" class="mini-accept">Approve</a>
+          <a href="{% url 'reject_provider' profile.id %}" class="mini-reject">Reject</a>
+        {% endif %}
+      </td>
+      <td>
+        {% if profile.is_blocked %}
+          <a href="{% url 'unblock_user' profile.id %}" class="mini-accept">Unblock</a>
+        {% else %}
+          <a href="{% url 'block_user' profile.id %}" class="mini-reject">Block</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+
+</body>
+</html>

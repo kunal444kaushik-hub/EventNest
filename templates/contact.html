@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact - EventNest</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+<a href="{% if request.user.is_staff or request.user.is_superuser %}{% url 'admin_home' %}{% elif request.user.is_authenticated %}{% url 'user_home' %}{% else %}{% url 'home' %}{% endif %}" class="back-btn">
+  ← Back
+</a>
+<header>
+  <nav>
+    <div class="logo"><i class="fa-solid fa-feather-pointed"></i> EventNest</div>
+  </nav>
+</header>
+
+<section class="contact-section">
+
+  <div class="contact-box">
+    <h2>Contact Information</h2>
+    <p><i class="fa-solid fa-location-dot"></i> Jorhat, Assam, India</p>
+    <p><i class="fa-solid fa-phone"></i> +91 9864075189</p>
+    <p><i class="fa-solid fa-envelope"></i> eventnest@email.com</p>
+    <p><i class="fa-solid fa-clock"></i> Mon - Sat : 9 AM - 8 PM</p>
+    <br>
+    <p>We are here to help you plan your perfect event. Feel free to contact us anytime.</p>
+  </div>
+
+  <div class="contact-box">
+    <h2>Send Message</h2>
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <input type="text" placeholder="Subject">
+    <textarea placeholder="Message"></textarea>
+    <button>Send Message</button>
+  </div>
+
+</section>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

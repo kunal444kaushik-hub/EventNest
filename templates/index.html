@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EventNest</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><i class="fa-solid fa-feather-pointed"></i> EventNest</div>
+    <ul>
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'about' %}">About</a></li>
+      <li><a href="{% url 'services' %}">Services</a></li>
+      <li><a href="{% url 'packages' %}">Packages</a></li>
+      <li><a href="{% url 'contact' %}">Contact</a></li>
+      <li><a href="{% url 'login' %}">Log In</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Celebrate Every Moment with EventNest</h1>
+  <p>From college festivals to weddings, birthdays, bachelor parties, and corporate celebrations — we bring every occasion to life with style, care, and creativity.</p>
+
+  <div>
+    <a href="{% url 'services' %}" class="btn">Book Your Event</a>
+    <a href="{% url 'packages' %}" class="btn">View Packages</a>
+  </div>
+</section>
+
+
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Provider Dashboard - EventNest</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="modern-dashboard-body">
+
+<a href="{% url 'provider_home' %}" class="back-btn">
+  <i class="fa-solid fa-arrow-left"></i> Back
+</a>
+
+<section class="modern-dashboard">
+
+  <div class="dash-hero">
+    <div>
+      <h1>Provider Dashboard</h1>
+      <p>Manage services, packages, bookings, earnings, and business performance.</p>
+    </div>
+
+    <div class="dash-profile-chip">
+      <i class="fa-solid fa-store"></i>
+      <span>{{ request.user.profile.business_name|default:request.user.username }}</span>
+    </div>
+  </div>
+
+  <div class="dash-stats-grid">
+    <div class="dash-stat-card orange">
+      <i class="fa-solid fa-indian-rupee-sign"></i>
+      <h2>₹{{ total_earnings }}</h2>
+      <p>Total Earnings</p>
+    </div>
+
+    <div class="dash-stat-card">
+      <i class="fa-solid fa-calendar-check"></i>
+      <h2>{{ booking_count }}</h2>
+      <p>Total Bookings</p>
+    </div>
+
+    <div class="dash-stat-card">
+      <i class="fa-solid fa-briefcase"></i>
+      <h2>{{ service_count }}</h2>
+      <p>Listed Services</p>
+    </div>
+
+    <div class="dash-stat-card">
+      <i class="fa-solid fa-star"></i>
+      <h2>{{ avg_rating|floatformat:1|default:"0" }}</h2>
+      <p>Average Rating</p>
+    </div>
+  </div>
+
+  <div class="dash-main-grid">
+
+    <div class="dash-panel">
+      <h2>Provider Actions</h2>
+
+      <div class="dash-action-grid">
+        <a href="{% url 'list_service' %}" class="dash-action-btn">
+          <i class="fa-solid fa-plus"></i>
+          Add Service
+        </a>
+
+        <a href="{% url 'list_package' %}" class="dash-action-btn">
+          <i class="fa-solid fa-layer-group"></i>
+          Add Package
+        </a>
+
+        <a href="{% url 'provider_bookings' %}" class="dash-action-btn">
+          <i class="fa-solid fa-calendar-days"></i>
+          Manage Bookings
+        </a>
+
+        <a href="{% url 'my_profile' %}" class="dash-action-btn">
+          <i class="fa-solid fa-user-gear"></i>
+          Business Profile
+        </a>
+      </div>
+    </div>
+
+    <div class="dash-panel">
+      <h2>Booking Status</h2>
+
+      <div class="dash-mini-list">
+        <p><span>Pending</span><b>{{ pending_count }}</b></p>
+        <p><span>Accepted</span><b>{{ accepted_count }}</b></p>
+        <p><span>Rejected</span><b>{{ rejected_count }}</b></p>
+        <p><span>Completed</span><b>{{ completed_count }}</b></p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="dash-panel full">
+    <h2>Recent Booking Requests</h2>
+
+    <div class="dash-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Service</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for booking in recent_bookings %}
+          <tr>
+            <td>{{ booking.user.username }}</td>
+            <td>{{ booking.service.service_name }}</td>
+            <td>{{ booking.event_date }}</td>
+            <td>
+              <span class="status-badge status-{{ booking.status|lower }}">
+                {{ booking.status }}
+              </span>
+            </td>
+            <td>
+              {% if booking.status == "Pending" %}
+                <a href="{% url 'accept_booking' booking.id %}" class="mini-accept">Accept</a>
+                <a href="{% url 'reject_booking' booking.id %}" class="mini-reject">Reject</a>
+              {% else %}
+                —
+              {% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5">No recent bookings yet.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 class="dash-section-title">Top Services</h2>
+
+  <div class="dash-card-grid">
+    {% for service in top_services %}
+      <div class="dash-service-card">
+        {% if service.image %}
+          <img src="{{ service.image.url }}">
+        {% else %}
+          <div class="dash-placeholder">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+        {% endif %}
+
+        <h3>{{ service.service_name }}</h3>
+        <p>{{ service.service_type }}</p>
+        <p><b>₹{{ service.price }}</b></p>
+        <p class="dash-rating">{{ service.booking_count }} bookings</p>
+      </div>
+    {% empty %}
+      <div class="empty-card">No services listed yet.</div>
+    {% endfor %}
+  </div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,314 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Settings - EventNest</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="settings-body">
+
+<a href="{% if request.user.profile.role == 'provider' %}{% url 'provider_home' %}{% else %}{% url 'user_home' %}{% endif %}" class="back-btn">
+  <i class="fa-solid fa-arrow-left"></i> Back
+</a>
+
+<section class="settings-page">
+
+  <div class="settings-header">
+    <h1><i class="fa-solid fa-gear"></i> Settings</h1>
+    <p>Select one option below to update your account settings.</p>
+  </div>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="settings-message {{ message.tags }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <!-- MAIN OPTIONS -->
+  <div class="settings-options-grid">
+
+    <a href="#profile" class="settings-option-card">
+      <i class="fa-solid fa-user"></i>
+      <h3>Profile</h3>
+      <p>Update name, email, phone and location.</p>
+    </a>
+
+    <a href="#security" class="settings-option-card">
+      <i class="fa-solid fa-lock"></i>
+      <h3>Security</h3>
+      <p>Change password and protect your account.</p>
+    </a>
+
+    <a href="#notifications" class="settings-option-card">
+      <i class="fa-solid fa-bell"></i>
+      <h3>Notifications</h3>
+      <p>Manage booking and offer alerts.</p>
+    </a>
+
+    {% if profile.role == "user" %}
+    <a href="#preferences" class="settings-option-card">
+      <i class="fa-solid fa-sliders"></i>
+      <h3>Preferences</h3>
+      <p>Set default event location and category.</p>
+    </a>
+    {% endif %}
+
+    {% if profile.role == "provider" %}
+    <a href="#business" class="settings-option-card">
+      <i class="fa-solid fa-store"></i>
+      <h3>Business</h3>
+      <p>Manage provider business details.</p>
+    </a>
+
+    <a href="#booking" class="settings-option-card">
+      <i class="fa-solid fa-calendar-check"></i>
+      <h3>Booking</h3>
+      <p>Manage availability and booking settings.</p>
+    </a>
+
+    <a href="#verification" class="settings-option-card">
+      <i class="fa-solid fa-file-shield"></i>
+      <h3>Verification</h3>
+      <p>Upload GST, FSSAI and ID proof documents.</p>
+    </a>
+    {% endif %}
+
+    <a href="#danger" class="settings-option-card danger">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <h3>Danger Zone</h3>
+      <p>Deactivate your account.</p>
+    </a>
+
+  </div>
+
+  <div class="settings-content">
+
+    <!-- PROFILE SETTINGS -->
+    <div class="settings-card" id="profile">
+      <h2><i class="fa-solid fa-user"></i> Profile Settings</h2>
+
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="profile">
+
+        <label>Name</label>
+        <input type="text" name="first_name" value="{{ request.user.first_name }}">
+
+        <label>Email</label>
+        <input type="email" name="email" value="{{ request.user.email }}">
+
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ profile.phone|default:'' }}">
+
+        <label>Location</label>
+        <input type="text" name="location" value="{{ profile.location|default:'' }}">
+
+        <button type="submit">Save Profile</button>
+      </form>
+    </div>
+
+    <!-- PROVIDER BUSINESS SETTINGS -->
+    {% if profile.role == "provider" %}
+    <div class="settings-card" id="business">
+      <h2><i class="fa-solid fa-store"></i> Business Settings</h2>
+
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="profile">
+
+        <label>Business Name</label>
+        <input type="text" name="business_name" value="{{ profile.business_name|default:'' }}">
+
+        <label>Owner Name</label>
+        <input type="text" name="owner_name" value="{{ profile.owner_name|default:'' }}">
+
+        <label>Service Type</label>
+        <select name="service_type">
+          <option value="">Select Service Type</option>
+          <option value="DJ & Music" {% if profile.service_type == "DJ & Music" %}selected{% endif %}>DJ & Music</option>
+          <option value="Catering" {% if profile.service_type == "Catering" %}selected{% endif %}>Catering</option>
+          <option value="Decoration" {% if profile.service_type == "Decoration" %}selected{% endif %}>Decoration</option>
+          <option value="Photography" {% if profile.service_type == "Photography" %}selected{% endif %}>Photography</option>
+          <option value="Lighting Setup" {% if profile.service_type == "Lighting Setup" %}selected{% endif %}>Lighting Setup</option>
+          <option value="Event Planning" {% if profile.service_type == "Event Planning" %}selected{% endif %}>Event Planning</option>
+        </select>
+
+        <label>Experience</label>
+        <input type="text" name="experience" value="{{ profile.experience|default:'' }}" placeholder="Example: 3+ years">
+
+        <label>Bio</label>
+        <textarea name="bio">{{ profile.bio|default:'' }}</textarea>
+
+        <label>Profile Image</label>
+        <input type="file" name="profile_image">
+
+        <label>Cover Image</label>
+        <input type="file" name="cover_image">
+
+        <button type="submit">Save Business Details</button>
+      </form>
+    </div>
+    {% endif %}
+
+    <!-- SECURITY SETTINGS -->
+    <div class="settings-card" id="security">
+      <h2><i class="fa-solid fa-lock"></i> Security Settings</h2>
+
+      <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="security">
+
+        <label>Current Password</label>
+        <input type="password" name="old_password" required>
+
+        <label>New Password</label>
+        <input type="password" name="new_password" required>
+
+        <label>Confirm New Password</label>
+        <input type="password" name="confirm_password" required>
+
+        <button type="submit">Change Password</button>
+      </form>
+    </div>
+
+    <!-- NOTIFICATION SETTINGS -->
+    <div class="settings-card" id="notifications">
+      <h2><i class="fa-solid fa-bell"></i> Notification Settings</h2>
+
+      <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="notifications">
+
+        <label class="toggle-line">
+          <span>Booking Updates</span>
+          <input type="checkbox" name="notify_booking_updates" {% if profile.notify_booking_updates %}checked{% endif %}>
+        </label>
+
+        <label class="toggle-line">
+          <span>Offers & Promotions</span>
+          <input type="checkbox" name="notify_offers" {% if profile.notify_offers %}checked{% endif %}>
+        </label>
+
+        <button type="submit">Save Notifications</button>
+      </form>
+    </div>
+
+    <!-- USER PREFERENCES -->
+    {% if profile.role == "user" %}
+    <div class="settings-card" id="preferences">
+      <h2><i class="fa-solid fa-sliders"></i> Booking Preferences</h2>
+
+      <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="preferences">
+
+        <label>Default Event Location</label>
+        <input type="text" name="preferred_location" value="{{ profile.preferred_location|default:'' }}">
+
+        <label>Preferred Category</label>
+        <select name="preferred_category">
+          <option value="">Select Category</option>
+          <option value="DJ & Music" {% if profile.preferred_category == "DJ & Music" %}selected{% endif %}>DJ & Music</option>
+          <option value="Catering" {% if profile.preferred_category == "Catering" %}selected{% endif %}>Catering</option>
+          <option value="Decoration" {% if profile.preferred_category == "Decoration" %}selected{% endif %}>Decoration</option>
+          <option value="Photography" {% if profile.preferred_category == "Photography" %}selected{% endif %}>Photography</option>
+        </select>
+
+        <label>Default Guest Count</label>
+        <input type="number" name="default_guest_count" value="{{ profile.default_guest_count|default:'' }}">
+
+        <button type="submit">Save Preferences</button>
+      </form>
+    </div>
+    {% endif %}
+
+    <!-- PROVIDER BOOKING SETTINGS -->
+    {% if profile.role == "provider" %}
+    <div class="settings-card" id="booking">
+      <h2><i class="fa-solid fa-calendar-check"></i> Provider Booking Settings</h2>
+
+      <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="provider_booking">
+
+        <label class="toggle-line">
+          <span>Available for Booking</span>
+          <input type="checkbox" name="is_available" {% if profile.is_available %}checked{% endif %}>
+        </label>
+
+        <label class="toggle-line">
+          <span>Auto Accept Bookings</span>
+          <input type="checkbox" name="auto_accept_bookings" {% if profile.auto_accept_bookings %}checked{% endif %}>
+        </label>
+
+        <button type="submit">Save Booking Settings</button>
+      </form>
+    </div>
+
+    <!-- PROVIDER VERIFICATION -->
+    <div class="settings-card" id="verification">
+      <h2><i class="fa-solid fa-file-shield"></i> Verification & Documents</h2>
+
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="verification">
+
+        <label>GST Number</label>
+        <input type="text" name="gst_number" value="{{ profile.gst_number|default:'' }}">
+
+        <label>FSSAI Number <small>(for catering providers)</small></label>
+        <input type="text" name="fssai_number" value="{{ profile.fssai_number|default:'' }}">
+
+        <label>ID Proof</label>
+        <input type="file" name="id_proof">
+
+        {% if profile.id_proof %}
+          <p class="uploaded-file">Current ID Proof uploaded</p>
+        {% endif %}
+
+        <label>Business Certificate</label>
+        <input type="file" name="business_certificate">
+
+        {% if profile.business_certificate %}
+          <p class="uploaded-file">Current Business Certificate uploaded</p>
+        {% endif %}
+
+        <div class="approval-status">
+          {% if profile.is_approved %}
+            <span class="approved">Approved by Admin</span>
+          {% else %}
+            <span class="pending">Waiting for Admin Approval</span>
+          {% endif %}
+        </div>
+
+        <button type="submit">Submit Verification</button>
+      </form>
+    </div>
+    {% endif %}
+
+    <!-- DANGER ZONE -->
+    <div class="settings-card danger-zone" id="danger">
+      <h2><i class="fa-solid fa-triangle-exclamation"></i> Danger Zone</h2>
+      <p>Deactivate your account. You may not be able to access services after this.</p>
+
+      <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="deactivate">
+
+        <button type="submit" class="danger-settings-btn">
+          Deactivate Account
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+</section>
+
+</body>
+</html>

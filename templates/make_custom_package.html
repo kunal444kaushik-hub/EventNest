@@ -1,0 +1,210 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Make Custom Package - EventNest</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="custom-package-body">
+
+<button class="back-btn" onclick="goBack('/packages/')">
+  <i class="fa-solid fa-arrow-left"></i> Back
+</button>
+
+<section class="custom-package-section">
+
+  <div class="custom-package-header">
+    <h1>Make Your Custom Package</h1>
+    <p>Select an event type, choose services from different providers, and see your total price instantly.</p>
+  </div>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="custom-alert">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  {% if not selected_event %}
+
+    <h2 class="custom-subtitle">Choose Event Type</h2>
+
+    <div class="event-type-grid">
+
+      {% for event, services in event_requirements.items %}
+        <a href="{% url 'make_custom_package' %}?event_type={{ event }}" class="event-type-card">
+
+          {% if event == "Birthday Event" %}
+            <i class="fa-solid fa-cake-candles"></i>
+          {% elif event == "Marriage Event" %}
+            <i class="fa-solid fa-ring"></i>
+          {% elif event == "Office Party" %}
+            <i class="fa-solid fa-briefcase"></i>
+          {% elif event == "Bachelor Party" %}
+            <i class="fa-solid fa-champagne-glasses"></i>
+          {% else %}
+            <i class="fa-solid fa-graduation-cap"></i>
+          {% endif %}
+
+          <h3>{{ event }}</h3>
+          <p>
+            {% for service in services %}
+              {{ service }}{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+          </p>
+        </a>
+      {% endfor %}
+
+    </div>
+
+  {% else %}
+
+    <form method="POST" id="customPackageForm">
+      {% csrf_token %}
+
+      <input type="hidden" name="event_type" value="{{ selected_event }}">
+
+      <div class="custom-package-layout">
+
+        <div class="custom-services-area">
+
+          <div class="selected-event-box">
+            <h2>{{ selected_event }}</h2>
+            <p>Choose one or more services for your event.</p>
+
+            <label>Event Date</label>
+            <input type="date" name="event_date" required>
+
+            <textarea name="message" placeholder="Additional message for providers"></textarea>
+          </div>
+
+          {% for type, services in services_by_type.items %}
+
+            <div class="service-type-block">
+              <h2>{{ type }}</h2>
+
+              <div class="custom-service-list">
+
+                {% for service in services %}
+                  <label class="custom-service-card">
+
+                    <input 
+                      type="checkbox" 
+                      name="selected_services" 
+                      value="{{ service.id }}"
+                      data-name="{{ service.service_name }}"
+                      data-provider="{{ service.provider.username }}"
+                      data-type="{{ service.service_type }}"
+                      data-price="{{ service.price }}"
+                      onchange="updatePackageSummary()"
+                    >
+
+                    <div class="custom-service-content">
+
+                      {% if service.image %}
+                        <img src="{{ service.image.url }}" class="custom-service-img">
+                      {% else %}
+                        <div class="custom-service-icon">
+                          <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                      {% endif %}
+
+                      <div>
+                        <h3>{{ service.service_name }}</h3>
+                        <p><b>Provider:</b> {{ service.provider.username }}</p>
+                        <p><b>Location:</b> {{ service.location }}</p>
+                        <p><b>Price:</b> ₹{{ service.price }}</p>
+                      </div>
+
+                    </div>
+                  </label>
+                {% empty %}
+                  <div class="custom-empty">
+                    <p>No {{ type }} service listed yet.</p>
+                  </div>
+                {% endfor %}
+
+              </div>
+            </div>
+
+          {% endfor %}
+
+        </div>
+
+        <div class="package-summary-box">
+
+          <h2>Package Summary</h2>
+
+          <div id="selectedServicesList">
+            <p class="summary-empty">No services selected yet.</p>
+          </div>
+
+          <div class="summary-total">
+            <span>Total Price</span>
+            <b>₹<span id="totalPrice">0</span></b>
+          </div>
+
+          <button type="submit" class="custom-submit-btn">
+            Send Custom Package Request
+          </button>
+
+        </div>
+
+      </div>
+    </form>
+
+  {% endif %}
+
+</section>
+
+<script>
+function updatePackageSummary() {
+  const selectedServices = document.querySelectorAll('input[name="selected_services"]:checked');
+  const listBox = document.getElementById("selectedServicesList");
+  const totalBox = document.getElementById("totalPrice");
+
+  let total = 0;
+  let html = "";
+
+  if (selectedServices.length === 0) {
+    listBox.innerHTML = '<p class="summary-empty">No services selected yet.</p>';
+    totalBox.innerText = "0";
+    return;
+  }
+
+  selectedServices.forEach(service => {
+    const name = service.dataset.name;
+    const provider = service.dataset.provider;
+    const type = service.dataset.type;
+    const price = parseInt(service.dataset.price);
+
+    total += price;
+
+    html += `
+      <div class="summary-item">
+        <h4>${name}</h4>
+        <p>${type} • ${provider}</p>
+        <b>₹${price}</b>
+      </div>
+    `;
+  });
+
+  listBox.innerHTML = html;
+  totalBox.innerText = total;
+}
+
+document.getElementById("customPackageForm")?.addEventListener("submit", function(e) {
+  const selectedServices = document.querySelectorAll('input[name="selected_services"]:checked');
+
+  if (selectedServices.length === 0) {
+    e.preventDefault();
+    alert("Please select at least one service.");
+  }
+});
+</script>
+
+<script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Provider Register - Step 4</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="login-body">
+
+<div class="login-logo">EventNest 🪶</div>
+
+<div class="login-box register-box">
+  <h2>Provider Register</h2>
+  <p class="step-text">Step 4: Service Type</p>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <select name="service_type" required>
+      <option value="">Select Service Type</option>
+      <option value="DJ & Music">DJ & Music</option>
+      <option value="Catering">Catering</option>
+      <option value="Decoration">Decoration</option>
+      <option value="Photography">Photography</option>
+      <option value="Lighting Setup">Lighting Setup</option>
+      <option value="Event Planning">Event Planning</option>
+    </select>
+
+    <button type="submit">Register Provider</button>
+  </form>
+</div>
+
+</body>
+</html>

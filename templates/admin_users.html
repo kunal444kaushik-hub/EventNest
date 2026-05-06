@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Users - EventNest</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="admin-body">
+
+<section class="admin-page">
+  <a href="{% url 'custom_admin_dashboard' %}" class="small-btn">Back</a>
+  <h1>Manage Users</h1>
+
+  <table class="admin-table">
+    <tr>
+      <th>Username</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Location</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+
+    {% for profile in users %}
+    <tr>
+      <td>{{ profile.user.username }}</td>
+      <td>{{ profile.user.email }}</td>
+      <td>{{ profile.phone }}</td>
+      <td>{{ profile.location }}</td>
+      <td>{% if profile.is_blocked %}Blocked{% else %}Active{% endif %}</td>
+      <td>
+        {% if profile.is_blocked %}
+          <a href="{% url 'unblock_user' profile.id %}" class="mini-accept">Unblock</a>
+        {% else %}
+          <a href="{% url 'block_user' profile.id %}" class="mini-reject">Block</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+
+</body>
+</html>

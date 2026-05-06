@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>{{ type_name }} Services - EventNest</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+<a href="{% if request.user.is_staff or request.user.is_superuser %}{% url 'admin_home' %}{% elif request.user.is_authenticated %}{% url 'user_home' %}{% else %}{% url 'home' %}{% endif %}" class="back-btn">
+  ← Back
+</a>
+
+<header>
+  <nav>
+    <div class="logo"><i class="fa-solid fa-feather-pointed"></i> EventNest</div>
+    <ul>
+      <li><a href="{% if request.user.is_staff or request.user.is_superuser %}{% url 'admin_home' %}{% elif request.user.is_authenticated %}{% url 'user_home' %}{% else %}{% url 'home' %}{% endif %}">
+  Home
+</a></li>
+      <li><a href="{% url 'services' %}">Services</a></li>
+      <li><a href="{% url 'contact' %}">Contact</a></li>
+      <li><a href="{% url 'login' %}">Log In</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="services-section">
+  <h1>{{ type_name }} Services</h1>
+
+  <div class="services-grid">
+
+    {% for service in services %}
+      <div class="service-card">
+
+        {% if service.image %}
+          <img src="{{ service.image.url }}" class="service-img">
+        {% else %}
+          <i class="fa-solid fa-calendar-check"></i>
+        {% endif %}
+
+        <h3>{{ service.service_name }}</h3>
+
+        <p><b>Type:</b> {{ service.service_type }}</p>
+
+        <p>{{ service.description }}</p>
+
+        <p>
+          <b>Provider:</b>
+          <a href="{% url 'provider_profile' service.provider.id %}" class="provider-link">
+            {{ service.provider.username }}
+          </a>
+        </p>
+
+        <p class="rating-line">
+          {% if service.avg_rating %}
+            {% for i in "12345" %}
+              {% if forloop.counter <= service.avg_rating %}
+                <i class="fa-solid fa-star star"></i>
+              {% else %}
+                <i class="fa-regular fa-star star"></i>
+              {% endif %}
+            {% endfor %}
+
+            <span class="rating-number">
+              {{ service.avg_rating|floatformat:1 }} ({{ service.review_count }} reviews)
+            </span>
+          {% else %}
+            <span class="no-rating">No ratings yet</span>
+          {% endif %}
+        </p>
+
+        <p><b>Location:</b> {{ service.location }}</p>
+
+        <p><b>Price:</b> ₹{{ service.price }}</p>
+
+        <a href="{% url 'book_service' service.id %}" class="small-btn">Book Now</a>
+        <a href="{% url 'add_service_wishlist' service.id %}" class="wishlist-btn">
+          <i class="{% if service.id in wishlist_ids %}fa-solid{% else %}fa-regular{% endif %} fa-heart"></i>
+        </a>
+      </div>
+    {% empty %}
+      <p>No services available for {{ type_name }}.</p>
+    {% endfor %}
+
+  </div>
+
+  <br>
+  <a href="{% url 'services' %}" class="small-btn">Back to Service Types</a>
+</section>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

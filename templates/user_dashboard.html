@@ -1,0 +1,165 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Dashboard - EventNest</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="modern-dashboard-body">
+
+<a href="{% url 'user_home' %}" class="back-btn">
+  <i class="fa-solid fa-arrow-left"></i> Back
+</a>
+
+<section class="modern-dashboard">
+
+  <div class="dash-hero">
+    <div>
+      <h1>Welcome back, {{ request.user.first_name|default:request.user.username }} 👋</h1>
+      <p>Manage bookings, wishlist, recommendations, and event planning from one place.</p>
+    </div>
+
+    <div class="dash-profile-chip">
+      <i class="fa-solid fa-user"></i>
+      <span>{{ request.user.username }}</span>
+    </div>
+  </div>
+
+  <div class="dash-stats-grid">
+    <div class="dash-stat-card orange">
+      <i class="fa-solid fa-calendar-check"></i>
+      <h2>{{ booking_count }}</h2>
+      <p>My Bookings</p>
+    </div>
+
+    <div class="dash-stat-card">
+      <i class="fa-solid fa-heart"></i>
+      <h2>{{ wishlist_count }}</h2>
+      <p>Saved Items</p>
+    </div>
+
+    <div class="dash-stat-card">
+      <i class="fa-solid fa-briefcase"></i>
+      <h2>{{ total_services }}</h2>
+      <p>Available Services</p>
+    </div>
+
+    <div class="dash-stat-card">
+      <i class="fa-solid fa-box-open"></i>
+      <h2>{{ total_packages }}</h2>
+      <p>Available Packages</p>
+    </div>
+  </div>
+
+  <div class="dash-main-grid">
+
+    <div class="dash-panel">
+      <h2>Quick Actions</h2>
+
+      <div class="dash-action-grid">
+        <a href="{% url 'services' %}" class="dash-action-btn">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          Browse Services
+        </a>
+
+        <a href="{% url 'packages' %}" class="dash-action-btn">
+          <i class="fa-solid fa-layer-group"></i>
+          View Packages
+        </a>
+
+        <a href="{% url 'user_bookings' %}" class="dash-action-btn">
+          <i class="fa-solid fa-calendar-days"></i>
+          My Bookings
+        </a>
+
+        <a href="{% url 'wishlist' %}" class="dash-action-btn">
+          <i class="fa-solid fa-heart"></i>
+          Wishlist
+        </a>
+      </div>
+    </div>
+
+    <div class="dash-panel">
+      <h2>Booking Summary</h2>
+
+      <div class="dash-mini-list">
+        <p><span>Upcoming Bookings</span><b>{{ upcoming_bookings|length }}</b></p>
+        <p><span>Wishlist Items</span><b>{{ wishlist_count }}</b></p>
+        <p><span>Total Bookings</span><b>{{ booking_count }}</b></p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="dash-panel full">
+    <h2>Upcoming Bookings</h2>
+
+    <div class="dash-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Provider</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for booking in upcoming_bookings %}
+          <tr>
+            <td>{{ booking.service.service_name }}</td>
+            <td>{{ booking.provider.username }}</td>
+            <td>{{ booking.event_date }}</td>
+            <td>
+              <span class="status-badge status-{{ booking.status|lower }}">
+                {{ booking.status }}
+              </span>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4">No upcoming bookings yet.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 class="dash-section-title">Recommended Services</h2>
+
+  <div class="dash-card-grid">
+    {% for service in recommended_services %}
+      <div class="dash-service-card">
+        {% if service.image %}
+          <img src="{{ service.image.url }}">
+        {% else %}
+          <div class="dash-placeholder">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+        {% endif %}
+
+        <h3>{{ service.service_name }}</h3>
+        <p>{{ service.service_type }}</p>
+        <p><b>₹{{ service.price }}</b></p>
+
+        {% if service.avg_rating %}
+          <p class="dash-rating">⭐ {{ service.avg_rating|floatformat:1 }} ({{ service.review_count }})</p>
+        {% else %}
+          <p class="dash-rating">No ratings yet</p>
+        {% endif %}
+
+        <a href="{% url 'book_service' service.id %}" class="small-btn">Book Now</a>
+      </div>
+    {% empty %}
+      <div class="empty-card">No recommended services yet.</div>
+    {% endfor %}
+  </div>
+
+</section>
+
+</body>
+</html>

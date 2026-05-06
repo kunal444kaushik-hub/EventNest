@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Reviews - EventNest</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="admin-body">
+
+<section class="admin-page">
+  <a href="{% url 'custom_admin_dashboard' %}" class="small-btn">Back</a>
+  <h1>All Reviews</h1>
+
+  <table class="admin-table">
+    <tr>
+      <th>User</th>
+      <th>Provider</th>
+      <th>Rating</th>
+      <th>Comment</th>
+      <th>Action</th>
+    </tr>
+
+    {% for review in reviews %}
+    <tr>
+      <td>{{ review.user.username }}</td>
+      <td>{{ review.provider.username }}</td>
+      <td>{{ review.rating }} ⭐</td>
+      <td>{{ review.comment }}</td>
+      <td><a href="{% url 'delete_review_admin' review.id %}" class="mini-reject">Delete</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+
+</body>
+</html>

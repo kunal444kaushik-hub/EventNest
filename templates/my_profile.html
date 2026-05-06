@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Profile - EventNest</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="provider-profile-body">
+
+<a href="{% if request.user.is_authenticated %}{% url 'user_home' %}{% else %}{% url 'index' %}{% endif %}" class="back-btn">
+  ← Back
+</a>
+
+<section class="provider-profile-page">
+
+  {% if request.user.profile.role == "provider" %}
+
+    <div class="provider-cover">
+      {% if request.user.profile.cover_image %}
+        <img src="{{ request.user.profile.cover_image.url }}">
+      {% else %}
+        <div class="default-cover"></div>
+      {% endif %}
+    </div>
+
+    <div class="provider-main-card">
+
+      <div class="provider-avatar-box">
+        {% if request.user.profile.profile_image %}
+          <img src="{{ request.user.profile.profile_image.url }}">
+        {% else %}
+          <div class="default-avatar">
+            {{ request.user.username|slice:":1"|upper }}
+          </div>
+        {% endif %}
+      </div>
+
+      <h1>{{ request.user.profile.business_name|default:request.user.username }}</h1>
+
+      <div class="edit-profile-btn">
+        <a href="{% url 'edit_provider_profile' %}" class="small-btn">
+          <i class="fa-solid fa-pen"></i> Edit Profile
+        </a>
+      </div>
+
+      <p>
+        <i class="fa-solid fa-user"></i>
+        Owner: {{ request.user.profile.owner_name|default:"Not added" }}
+      </p>
+
+      <p>
+        <i class="fa-solid fa-envelope"></i>
+        {{ request.user.email }}
+      </p>
+
+      <p>
+        <i class="fa-solid fa-phone"></i>
+        {{ request.user.profile.phone|default:"Phone not added" }}
+      </p>
+
+      <p>
+        <i class="fa-solid fa-location-dot"></i>
+        {{ request.user.profile.location|default:"Location not added" }}
+      </p>
+
+      <p>
+        <i class="fa-solid fa-briefcase"></i>
+        Experience: {{ request.user.profile.experience|default:"Not added" }}
+      </p>
+
+    </div>
+
+    <div class="provider-about-box">
+      <h2>About Provider</h2>
+      <p>{{ request.user.profile.bio|default:"This provider has not added a bio yet." }}</p>
+    </div>
+
+    <div style="text-align:center;">
+      <a href="{% url 'provider_profile' request.user.id %}" class="small-btn">
+        View Public Profile
+      </a>
+    </div>
+
+  
+{% else %}
+
+<div class="user-profile-page">
+
+  <div class="user-profile-card">
+
+    <div class="user-avatar">
+      {{ request.user.username|slice:":1"|upper }}
+    </div>
+
+    <h1>{{ request.user.first_name|default:request.user.username }}</h1>
+    <p class="user-role">EventNest User</p>
+
+    <div class="user-info-list">
+
+      <p>
+        <i class="fa-solid fa-user"></i>
+        <b>Username:</b> {{ request.user.username }}
+      </p>
+
+      <p>
+        <i class="fa-solid fa-envelope"></i>
+        <b>Email:</b> {{ request.user.email }}
+      </p>
+
+      <p>
+        <i class="fa-solid fa-phone"></i>
+        <b>Phone:</b> {{ request.user.profile.phone|default:"Not added" }}
+      </p>
+
+      <p>
+        <i class="fa-solid fa-location-dot"></i>
+        <b>Location:</b> {{ request.user.profile.location|default:"Not added" }}
+      </p>
+
+    </div>
+
+    <div class="user-profile-actions">
+      <a href="{% url 'user_dashboard' %}" class="small-btn">Dashboard</a>
+      <a href="{% url 'wishlist' %}" class="small-btn">Wishlist</a>
+      <a href="{% url 'user_bookings' %}" class="small-btn">My Bookings</a>
+    </div>
+
+  </div>
+
+</div>
+
+{% endif %}
+  
+
+</section>
+
+<script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

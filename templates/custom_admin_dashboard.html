@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard - EventNest</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<a href="{% url 'admin_home' %}" class="back-btn">
+  <i class="fa-solid fa-arrow-left"></i>
+</a>
+<body class="admin-premium-body">
+
+<div class="admin-premium-layout">
+
+  <aside class="admin-premium-sidebar">
+    <div class="admin-logo">
+      <i class="fa-solid fa-feather-pointed"></i>
+      <h2>EventNest</h2>
+      <p>Admin Panel</p>
+    </div>
+
+    <a href="{% url 'custom_admin_dashboard' %}" class="admin-nav-active">
+      <i class="fa-solid fa-chart-line"></i> Dashboard
+    </a>
+
+    <a href="{% url 'admin_users' %}">
+      <i class="fa-solid fa-users"></i> Users
+    </a>
+
+    <a href="{% url 'admin_providers' %}">
+      <i class="fa-solid fa-store"></i> Providers
+    </a>
+
+    <a href="{% url 'admin_services' %}">
+      <i class="fa-solid fa-briefcase"></i> Services
+    </a>
+
+    <a href="{% url 'admin_packages' %}">
+      <i class="fa-solid fa-box-open"></i> Packages
+    </a>
+
+    <a href="{% url 'admin_bookings' %}">
+      <i class="fa-solid fa-calendar-check"></i> Bookings
+    </a>
+
+    <a href="{% url 'admin_reviews' %}">
+      <i class="fa-solid fa-star"></i> Reviews
+    </a>
+
+    <a href="{% url 'home' %}" class="admin-site-link">
+      <i class="fa-solid fa-house"></i> Back to Site
+    </a>
+  </aside>
+
+  <main class="admin-premium-main">
+
+    <div class="admin-topbar">
+      <div>
+        <h1>Welcome Admin 👋</h1>
+        <p>Manage users, providers, services, bookings, and platform activity.</p>
+      </div>
+
+      <div class="admin-profile-pill">
+        <i class="fa-solid fa-user-shield"></i>
+        {{ request.user.username }}
+      </div>
+    </div>
+
+    <div class="admin-premium-stats">
+
+      <div class="admin-premium-card">
+        <i class="fa-solid fa-users"></i>
+        <h2>{{ total_users }}</h2>
+        <p>Total Users</p>
+      </div>
+
+      <div class="admin-premium-card">
+        <i class="fa-solid fa-store"></i>
+        <h2>{{ total_providers }}</h2>
+        <p>Total Providers</p>
+      </div>
+
+      <div class="admin-premium-card warning">
+        <i class="fa-solid fa-hourglass-half"></i>
+        <h2>{{ pending_providers }}</h2>
+        <p>Pending Providers</p>
+      </div>
+
+      <div class="admin-premium-card">
+        <i class="fa-solid fa-briefcase"></i>
+        <h2>{{ total_services }}</h2>
+        <p>Total Services</p>
+      </div>
+
+      <div class="admin-premium-card">
+        <i class="fa-solid fa-box-open"></i>
+        <h2>{{ total_packages }}</h2>
+        <p>Total Packages</p>
+      </div>
+
+      <div class="admin-premium-card">
+        <i class="fa-solid fa-calendar-check"></i>
+        <h2>{{ total_bookings }}</h2>
+        <p>Total Bookings</p>
+      </div>
+
+      <div class="admin-premium-card warning">
+        <i class="fa-solid fa-clock"></i>
+        <h2>{{ pending_bookings }}</h2>
+        <p>Pending Bookings</p>
+      </div>
+
+      <div class="admin-premium-card success">
+        <i class="fa-solid fa-circle-check"></i>
+        <h2>{{ completed_bookings }}</h2>
+        <p>Completed Bookings</p>
+      </div>
+
+    </div>
+
+    <div class="admin-premium-grid">
+
+      <div class="admin-premium-panel">
+        <div class="admin-panel-head">
+          <h2>Recent Bookings</h2>
+          <a href="{% url 'admin_bookings' %}">View All</a>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-premium-table">
+            <tr>
+              <th>User</th>
+              <th>Provider</th>
+              <th>Service</th>
+              <th>Status</th>
+            </tr>
+
+            {% for booking in recent_bookings %}
+            <tr>
+              <td>{{ booking.user.username }}</td>
+              <td>{{ booking.provider.username }}</td>
+              <td>{{ booking.service.service_name }}</td>
+              <td>
+                <span class="admin-status status-{{ booking.status|lower }}">
+                  {{ booking.status }}
+                </span>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="4">No recent bookings yet.</td>
+            </tr>
+            {% endfor %}
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-premium-panel">
+        <div class="admin-panel-head">
+          <h2>New Providers</h2>
+          <a href="{% url 'admin_providers' %}">Manage</a>
+        </div>
+
+        <div class="admin-provider-list">
+          {% for profile in recent_providers %}
+            <div class="admin-provider-item">
+              <div class="admin-provider-avatar">
+                {{ profile.user.username|slice:":1"|upper }}
+              </div>
+
+              <div>
+                <h4>{{ profile.business_name|default:profile.user.username }}</h4>
+                <p>{{ profile.service_type|default:"No service type" }}</p>
+
+                {% if profile.is_approved %}
+                  <span class="admin-small-badge approved">Approved</span>
+                {% else %}
+                  <span class="admin-small-badge pending">Pending</span>
+                {% endif %}
+              </div>
+            </div>
+          {% empty %}
+            <p>No providers found.</p>
+          {% endfor %}
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+</body>
+</html>

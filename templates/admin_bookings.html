@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Bookings - EventNest</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="admin-body">
+
+<section class="admin-page">
+  <a href="{% url 'custom_admin_dashboard' %}" class="small-btn">Back</a>
+  <h1>All Bookings</h1>
+
+  <table class="admin-table">
+    <tr>
+      <th>User</th>
+      <th>Provider</th>
+      <th>Service</th>
+      <th>Date</th>
+      <th>Status</th>
+    </tr>
+
+    {% for booking in bookings %}
+    <tr>
+      <td>{{ booking.user.username }}</td>
+      <td>{{ booking.provider.username }}</td>
+      <td>{{ booking.service.service_name }}</td>
+      <td>{{ booking.event_date }}</td>
+      <td>{{ booking.status }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+
+</body>
+</html>

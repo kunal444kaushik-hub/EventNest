@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Bookings - EventNest</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+<button class="back-btn" onclick="goBack()">
+  <i class="fa-solid fa-arrow-left"></i> Back
+</button>
+<a href="{% url 'user_dashboard' %}" class="back-btn">← Back</a>
+
+<section class="package-section">
+  <h1>My Bookings</h1>
+
+  {% if messages %}
+    {% for message in messages %}
+      <p class="success-msg">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+
+  {% for booking in bookings %}
+    <div class="package-box">
+      <h2>{{ booking.service.service_name }}</h2>
+      <p><b>Provider:</b> {{ booking.provider.username }}</p>
+      <p><b>Event Date:</b> {{ booking.event_date }}</p>
+
+      {% if booking.number_of_guests %}
+        <p><b>Guests:</b> {{ booking.number_of_guests }}</p>
+      {% endif %}
+
+      {% if booking.number_of_days %}
+        <p><b>Days:</b> {{ booking.number_of_days }}</p>
+      {% endif %}
+
+      <p><b>Status:</b> 
+        <span class="status-badge status-{{ booking.status|lower }}">
+          {{ booking.status }}
+        </span>
+      </p>
+
+      {% if booking.status == "Pending" %}
+        <a href="{% url 'cancel_booking' booking.id %}" class="danger-btn">Cancel Booking</a>
+      {% endif %}
+    </div>
+  {% empty %}
+    <div class="package-box">
+      <h2>No bookings yet</h2>
+    </div>
+  {% endfor %}
+</section>
+
+</body>
+</html>

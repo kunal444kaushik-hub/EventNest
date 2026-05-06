@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>EventNest Services</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <a href="{% if request.user.is_staff or request.user.is_superuser %}{% url 'admin_home' %}{% elif request.user.is_authenticated %}{% url 'user_home' %}{% else %}{% url 'home' %}{% endif %}" class="back-btn">
+  ← Back
+</a>
+<header>
+  <nav>
+    <div class="logo"><i class="fa-solid fa-feather-pointed"></i> EventNest</div>
+    <ul>
+      <li><a href="{% if request.user.is_staff or request.user.is_superuser %}{% url 'admin_home' %}{% elif request.user.is_authenticated %}{% url 'user_home' %}{% else %}{% url 'home' %}{% endif %}">
+        Home</a>
+      </li>
+      <li><a href="{% url 'services' %}" class="active">Services</a></li>
+      <li><a href="{% url 'contact' %}">Contact</a></li>
+      <li><a href="{% url 'login' %}">Log In</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="services-section">
+  <h1>Our Premium Services</h1>
+  <div class="search-filter-box">
+    <a href="{% url 'search_services' %}" class="search-filter-btn">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      Search & Filter Services
+    </a>
+  </div>
+
+  <div class="services-grid">
+    
+    <div class="service-card">
+      <i class="fa-solid fa-music"></i>
+      <h3>DJ & Music</h3>
+      <p>Professional DJs with high-quality sound systems and lighting setup.</p>
+      <a href="{% url 'service_by_type' 'DJ & Music' %}" class="small-btn">Book Now</a>
+    </div>
+
+    <div class="service-card">
+      <i class="fa-solid fa-utensils"></i>
+      <h3>Catering</h3>
+      <p>Premium veg and non-veg catering with live counters.</p>
+      <a href="{% url 'service_by_type' 'Catering' %}" class="small-btn">Book Now</a>
+    </div>
+
+    <div class="service-card">
+      <i class="fa-solid fa-gifts"></i>
+      <h3>Decoration</h3>
+      <p>Theme-based decoration for weddings and events.</p>
+      <a href="{% url 'service_by_type' 'Decoration' %}" class="small-btn">Book Now</a>
+    </div>
+
+    <div class="service-card">
+      <i class="fa-solid fa-camera"></i>
+      <h3>Photography</h3>
+      <p>Capture your special moments with professionals.</p>
+      <a href="{% url 'service_by_type' 'Photography' %}" class="small-btn">Book Now</a>
+    </div>
+
+    <div class="service-card">
+      <i class="fa-solid fa-lightbulb"></i>
+      <h3>Lighting Setup</h3>
+      <p>Stage lights, LED walls and special effects.</p>
+      <a href="{% url 'service_by_type' 'Lighting Setup' %}" class="small-btn">Book Now</a>
+    </div>
+
+    <div class="service-card">
+      <i class="fa-solid fa-calendar-check"></i>
+      <h3>Event Planning</h3>
+      <p>Complete event management from start to finish.</p>
+      <a href="{% url 'service_by_type' 'Event Planning' %}" class="small-btn">Book Now</a>
+    </div>
+
+    
+
+  </div>
+</section>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

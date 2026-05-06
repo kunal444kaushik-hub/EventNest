@@ -1,0 +1,90 @@
+ {% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Home - EventNest</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <div class="logo">
+      <i class="fa-solid fa-feather-pointed"></i> EventNest
+    </div>
+
+    <ul>
+      <li><a href="{% url 'admin_home' %}" class="active">Home</a></li>
+      <li><a href="{% url 'services' %}">Services</a></li>
+      <li><a href="{% url 'packages' %}">Packages</a></li>
+      <li><a href="{% url 'contact' %}">Contact</a></li>
+      <li>
+        <a href="{% url 'custom_admin_dashboard' %}" class="admin-nav-btn">
+          <i class="fa-solid fa-user-shield"></i> Admin Dashboard
+        </a>
+      </li>
+      <li><a href="{% url 'logout' %}">Logout</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="admin-home-hero">
+
+  <div class="admin-home-content">
+    <span class="admin-badge">
+      <i class="fa-solid fa-user-shield"></i> Admin Access
+    </span>
+
+    <h1>Welcome Admin 👑</h1>
+
+    <p>
+      Manage EventNest users, providers, services, packages, bookings, reviews,
+      and platform activity from one powerful dashboard.
+    </p>
+
+    <div class="admin-home-buttons">
+      <a href="{% url 'custom_admin_dashboard' %}" class="admin-main-btn">
+        Go to Admin Dashboard
+      </a>
+
+      <a href="{% url 'services' %}" class="admin-outline-btn">
+        View Services
+      </a>
+    </div>
+  </div>
+
+</section>
+
+<section class="admin-home-cards">
+
+  <div class="admin-home-card">
+    <i class="fa-solid fa-users"></i>
+    <h3>Manage Users</h3>
+    <p>View users, check details, and manage platform access.</p>
+  </div>
+
+  <div class="admin-home-card">
+    <i class="fa-solid fa-store"></i>
+    <h3>Approve Providers</h3>
+    <p>Verify provider details before allowing them access.</p>
+  </div>
+
+  <div class="admin-home-card">
+    <i class="fa-solid fa-briefcase"></i>
+    <h3>Manage Services</h3>
+    <p>Check listed services and remove invalid listings.</p>
+  </div>
+
+  <div class="admin-home-card">
+    <i class="fa-solid fa-calendar-check"></i>
+    <h3>Track Bookings</h3>
+    <p>Monitor bookings, statuses, and provider responses.</p>
+  </div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Notifications - EventNest</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="notification-page-body">
+
+<button class="back-btn" onclick="goBack('/')">
+  <i class="fa-solid fa-arrow-left"></i> Back
+</button>
+
+<section class="notification-page">
+
+  <div class="notification-header">
+    <h1><i class="fa-solid fa-bell"></i> Notifications</h1>
+    <p>View booking updates, provider responses, and important alerts.</p>
+
+    {% if notifications %}
+      <a href="{% url 'mark_all_read' %}" class="mark-all-btn">
+        <i class="fa-solid fa-check-double"></i> Mark All as Read
+      </a>
+    {% endif %}
+  </div>
+
+  <div class="notification-list">
+
+    {% for n in notifications %}
+      <div class="notification-card {% if not n.is_read %}unread{% endif %}">
+
+        <div class="notification-icon">
+          {% if "accepted" in n.message|lower %}
+            <i class="fa-solid fa-circle-check"></i>
+          {% elif "rejected" in n.message|lower %}
+            <i class="fa-solid fa-circle-xmark"></i>
+          {% elif "booking" in n.message|lower %}
+            <i class="fa-solid fa-calendar-check"></i>
+          {% else %}
+            <i class="fa-solid fa-bell"></i>
+          {% endif %}
+        </div>
+
+        <div class="notification-content">
+          <div class="notification-top">
+            {% if not n.is_read %}
+              <span class="new-badge">New</span>
+            {% else %}
+              <span class="read-badge">Read</span>
+            {% endif %}
+          </div>
+
+          <p>{{ n.message }}</p>
+
+          <small>
+            <i class="fa-regular fa-clock"></i>
+            {{ n.created_at|date:"d M Y, h:i A" }}
+          </small>
+
+          <div class="notification-actions">
+            {% if "booking" in n.message|lower %}
+              {% if request.user.profile.role == "provider" %}
+                <a href="{% url 'provider_bookings' %}" class="notif-action-btn">
+                  View Booking
+                </a>
+              {% else %}
+                <a href="{% url 'user_bookings' %}" class="notif-action-btn">
+                  View Booking
+                </a>
+              {% endif %}
+            {% endif %}
+
+            {% if not n.is_read %}
+              <a href="{% url 'mark_as_read' n.id %}" class="notif-read-btn">
+                Mark as Read
+              </a>
+            {% endif %}
+          </div>
+        </div>
+
+      </div>
+    {% empty %}
+      <div class="empty-notification">
+        <i class="fa-regular fa-bell"></i>
+        <h2>No notifications yet</h2>
+        <p>You will see booking updates and alerts here.</p>
+      </div>
+    {% endfor %}
+
+  </div>
+
+</section>
+
+<script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>
